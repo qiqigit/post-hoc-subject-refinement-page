@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project page for Post-Hoc Domain-Specific Subject Refinement for Generated Commercial Imagery.">
+  <title>Post-Hoc Domain-Specific Subject Refinement for Generated Commercial Imagery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@9..144,400..700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet_1.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+</head>
+<body>
+  <main>
+    <header class="content project-header">
+      <p class="venue">WACV 2027</p>
+      <h1>Post-Hoc Domain-Specific Subject Refinement for Generated Commercial Imagery</h1>
+      <p class="authors">Qiqi Gao, Jiafeng Mao, Xingchao Yang<span class="affiliation">AI Lab, CyberAgent</span></p>
+      <div class="resource-links" aria-label="Project resources">
+        <a href="https://arxiv.org/abs/2612.10368"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+        <span class="pending"><i class="fas fa-file-pdf" aria-hidden="true"></i>Paper (Coming Soon)</span>
+        <span class="pending"><i class="fa-brands fa-github" aria-hidden="true"></i>Code (Coming Soon)</span>
+      </div>
+      <figure class="top-images">
+        <a class="teaser-crop" href="figure/paper/teaser.jpg"><img class="summary-img" src="figure/paper/teaser.jpg" alt="Reference, generated input, and refined output comparisons for shoes, cameras, headphones, drinks, transparent chairs, and glasses, showing restored brand details and corrected material appearance."></a>
+        <figcaption>Generated commercial images can capture a scene while missing details of a particular product or subject. Our method uses a reference image to refine the generated subject after generation.</figcaption>
+      </figure>
+    </header>
+
+    <section class="content" id="abstract">
+      <h2>Abstract</h2>
+      <p>Subject-driven image generation is a core need in commercial production. While recent image generation and editing models can produce realistic commercial imagery, their outputs are often unusable in practice due to inconsistent fine-grained subject details such as logos, text, and materials. We therefore treat subject correction as a problem in its own right. Given a generated image with acceptable layout, pose, and background, we refine only the subject-specific errors, guided by a reference. We argue that what matters is not architecture but supervision data: what a model should correct and preserve can be shaped directly through how its training data is built. We propose a reusable triplet data construction paradigm that organizes heterogeneous sources into a unified supervision format. This formulation enables a lightweight post-hoc refiner to learn both reference-guided subject correction and preservation of accepted scene content. We instantiate the refiner using an existing OminiControl/FLUX.1-dev backbone with LoRA, without task-specific modules, auxiliary losses, or inference-time spatial guidance. Experiments on controlled test cases and real upstream-generator failures show that domain-aligned triplet supervision yields the best foreground correction while keeping background drift comparable to mask-restricted methods, across product appearance, transparent objects, and illumination mismatch.</p>
+    </section>
+
+    <section class="content" id="method">
+      <h2>Method</h2>
+      <p>Our method learns from triplets: a generated or degraded input, a reference of the same subject, and a corrected target that preserves the scene. We construct these triplets from different data sources and adapt an OminiControl/FLUX.1-dev backbone with LoRA. At inference, the model needs only the input and subject reference.</p>
+      <div class="method-figures">
+        <figure>
+          <a class="method-image" href="figure/paper/figure-2.jpg"><img class="summary-img" src="figure/paper/figure-2.jpg" loading="lazy" alt="Figure 2: A target perfume image and four randomized foreground perturbations: color shift, Gaussian blur, geometric distortion, and additive noise."><img class="method-label-overlay" src="figure/paper/figure-2-labels.png" alt="" aria-hidden="true"></a>
+          <figcaption><strong>Randomized subject perturbations</strong></figcaption>
+        </figure>
+        <figure>
+          <a class="method-image" href="figure/paper/figure-3.jpg"><img class="summary-img" src="figure/paper/figure-3.jpg" loading="lazy" alt="Figure 3: A target crown image, foreground and inpainting masks, degraded input, and geometrically transformed reference."><img class="method-label-overlay" src="figure/paper/figure-3-labels.png" alt="" aria-hidden="true"></a>
+          <figcaption><strong>Inpainting-based local degradation</strong></figcaption>
+        </figure>
+        <figure>
+          <a href="figure/paper/transparent-objects.jpg"><img class="summary-img" src="figure/paper/transparent-objects.jpg" loading="lazy" alt="Figure 4: Synthesized and real-capture training triplets for transparent objects, each showing input, reference, and target."></a>
+          <figcaption><strong>Transparent-object triplets</strong></figcaption>
+        </figure>
+        <figure>
+          <a href="figure/paper/relighting.jpg"><img class="summary-img" src="figure/paper/relighting.jpg" loading="lazy" alt="Figure 5: Three captures under different lighting conditions are used to construct a composite input, reference, and target."></a>
+          <figcaption><strong>Cross-illumination triplets</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content" id="results">
+      <h2>Qualitative Comparison</h2>
+      <figure>
+        <a href="figure/paper/comparison-merged.jpg"><img class="summary-img" src="figure/paper/comparison-merged.jpg" loading="lazy" alt="Reference images, generated inputs, open-source and closed-source baseline editors, and our method's outputs compared across six product and object examples."></a>
+      </figure>
+    </section>
+
+    <section class="content" id="citation">
+      <h2>Citation</h2>
+      <pre><code>@misc{gao2026posthoc,
+  title     = {Post-Hoc Domain-Specific Subject Refinement for Generated Commercial Imagery},
+  author    = {Gao, Qiqi and Mao, Jiafeng and Yang, Xingchao},
+  year      = {2026},
+  eprint    = {2612.10368},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}</code></pre>
+    </section>
+  </main>
+</body>
+</html>

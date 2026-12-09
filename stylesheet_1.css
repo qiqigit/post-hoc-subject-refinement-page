@@ -1,0 +1,229 @@
+/* Project page styles */
+:root {
+  font-family: "Noto Sans", Roboto, "Segoe UI Variable", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  color: #18212b;
+  background: #f6f8fb;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  background: linear-gradient(180deg, #eef4f9 0, #f6f8fb 360px, #f6f8fb 100%);
+}
+
+main {
+  width: min(100% - 40px, 1040px);
+  margin: 0 auto;
+  padding: 38px 0 64px;
+}
+
+a {
+  color: #165d93;
+  text-underline-offset: .18em;
+}
+
+a:focus-visible {
+  outline: 3px solid #72a8cc;
+  outline-offset: 3px;
+}
+
+.content {
+  padding: 42px 0;
+  border-top: 1px solid #d7e0e8;
+}
+
+.project-header {
+  padding: 18px 0 48px;
+  border-top: 0;
+}
+
+h1, h2, .venue, .authors, .resource-links {
+  font-family: "Google Sans", "Avenir Next", "Segoe UI Variable", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+h1, h2 {
+  color: #142333;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+h1 {
+  max-width: 1040px;
+  margin: 10px auto 18px;
+  font-size: clamp(2rem, 3.65vw, 2.6rem);
+  line-height: 1.12;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 22px;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+p { margin: 0; }
+
+.venue, .authors { text-align: center; }
+
+.venue {
+  margin: 0 0 12px;
+  color: #41617b;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.authors {
+  margin: 0 auto 22px;
+  color: #293b4c;
+  font-size: 1.15rem;
+}
+
+.affiliation {
+  display: block;
+  margin-top: 3px;
+  color: #607286;
+  font-size: .98rem;
+}
+
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 34px;
+}
+
+.resource-links a, .resource-links span {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid #356e98;
+  border-radius: 8px;
+  background: #fff;
+  color: #174f78;
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.resource-links a:hover {
+  background: #eaf3f8;
+  border-color: #174f78;
+}
+
+.resource-links .pending {
+  border-color: #a9b5c0;
+  border-style: dashed;
+  color: #6b7885;
+  background: transparent;
+}
+
+.resource-links i { font-size: 1.05rem; }
+
+figure { margin: 24px 0 0; }
+
+.top-images {
+  overflow: hidden;
+  border: 1px solid #d7e0e8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.teaser-crop {
+  display: block;
+  aspect-ratio: 8 / 3;
+  overflow: hidden;
+}
+
+.summary-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.method-image {
+  position: relative;
+  display: block;
+}
+
+.method-label-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+figcaption {
+  padding: 0 16px 14px;
+  color: #596b7d;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.method-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.method-figures figure {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d7e0e8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.method-figures figcaption {
+  padding-top: 12px;
+  text-align: center;
+}
+
+#results figure {
+  overflow: hidden;
+  border: 1px solid #d7e0e8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  background: #edf2f6;
+  color: #233548;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 700px) {
+  main { width: min(100% - 28px, 1040px); padding-top: 24px; }
+  .content { padding: 34px 0; }
+  .project-header { padding-top: 12px; }
+  .method-figures { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  main { width: min(100% - 20px, 1040px); }
+  .resource-links { gap: 8px; }
+  .resource-links a, .resource-links span { padding: 7px 12px; }
+  figcaption { padding-inline: 12px; }
+}
